@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@config '../../../tailwind.config.mjs';
+
+@custom-variant dark (&:is([data-theme='dark'] *));
+@custom-variant sm (@media (width >= theme(--breakpoint-sm)));
+@custom-variant md (@media (width >= theme(--breakpoint-md)));
+@custom-variant lg (@media (width >= theme(--breakpoint-lg)));
+@custom-variant xl (@media (width >= theme(--breakpoint-xl)));
+@custom-variant 2xl (@media (width >= theme(--breakpoint-2xl)));
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: unset;
+    font-size: unset;
+  }
+}
+
+@plugin "@tailwindcss/typography";
+
+@source inline("lg:col-span-4");
+@source inline("lg:col-span-6");
+@source inline("lg:col-span-8");
+@source inline("lg:col-span-12");
+@source inline("border-border");
+@source inline("bg-card");
+@source inline("border-error");
+@source inline("bg-error/30");
+@source inline("border-success");
+@source inline("bg-success/30");
+@source inline("border-warning");
+@source inline("bg-warning/30");
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 86rem;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+}
+
+@layer utilities {
+  .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @variant sm {
+    .container {
+      max-width: var(--breakpoint-sm);
+    }
+  }
+
+  @variant md {
+    .container {
+      max-width: var(--breakpoint-md);
+      padding-inline: 2rem;
+    }
+  }
+
+  @variant lg {
+    .container {
+      max-width: var(--breakpoint-lg);
+    }
+  }
+
+  @variant xl {
+    .container {
+      max-width: var(--breakpoint-xl);
+    }
+  }
+
+  @variant 2xl {
+    .container {
+      max-width: var(--breakpoint-2xl);
+    }
+  }
+}
+
+:root {
+  /* PondoBabe brand: cream, chocolate and rose gold, from the client's price lists */
+  --background: #f8efe7;
+  --foreground: #2b1a14;
+  --card: #fffaf6;
+  --card-foreground: #2b1a14;
+  --popover: #fffaf6;
+  --popover-foreground: #2b1a14;
+  --primary: #2b1a14;
+  --primary-foreground: #f8efe7;
+  --secondary: #f1dfd3;
+  --secondary-foreground: #2b1a14;
+  --muted: #f1dfd3;
+  --muted-foreground: #6e5a50;
+  --accent: #f1dfd3;
+  --accent-foreground: #2b1a14;
+  --destructive: #b3261e;
+  --destructive-foreground: #b3261e;
+  --border: #e3cfc2;
+  --input: #d9c2b3;
+  --ring: #b07a5f;
+  --brand-rose: #a06a4f;
+  --brand-gold: #8f6a3f;
+  --brand-deep: #2b1a14;
+  --chart-1: #b07a5f;
+  --chart-2: #8f6a3f;
+  --chart-3: #2b1a14;
+  --chart-4: #d8b17c;
+  --chart-5: #6e5a50;
+  --radius: 0.875rem;
+  --sidebar: #f8efe7;
+  --sidebar-foreground: #2b1a14;
+  --sidebar-primary: #2b1a14;
+  --sidebar-primary-foreground: #f8efe7;
+  --sidebar-accent: #f1dfd3;
+  --sidebar-accent-foreground: #2b1a14;
+  --sidebar-border: #e3cfc2;
+  --sidebar-ring: #b07a5f;
+  --success: #cfe8d6;
+  --warning: #f6e2b3;
+  --error: #f2c4bd;
+}
+
+[data-theme='dark'] {
+  --background: #1c120e;
+  --foreground: #f5e8dd;
+  --card: #2b1a14;
+  --card-foreground: #f5e8dd;
+  --popover: #2b1a14;
+  --popover-foreground: #f5e8dd;
+  --primary: #e0b196;
+  --primary-foreground: #1c120e;
+  --secondary: #3a261d;
+  --secondary-foreground: #f5e8dd;
+  --muted: #3a261d;
+  --muted-foreground: #c9b3a6;
+  --accent: #3a261d;
+  --accent-foreground: #f5e8dd;
+  --destructive: #e5675d;
+  --destructive-foreground: #f2a39b;
+  --border: #4a3328;
+  --input: #5a4034;
+  --ring: #e0b196;
+  --brand-rose: #e0b196;
+  --brand-gold: #d8b17c;
+  --brand-deep: #120b08;
+  --chart-1: #e0b196;
+  --chart-2: #d8b17c;
+  --chart-3: #f5e8dd;
+  --chart-4: #b07a5f;
+  --chart-5: #c9b3a6;
+  --sidebar: #2b1a14;
+  --sidebar-foreground: #f5e8dd;
+  --sidebar-primary: #e0b196;
+  --sidebar-primary-foreground: #1c120e;
+  --sidebar-accent: #3a261d;
+  --sidebar-accent-foreground: #f5e8dd;
+  --sidebar-border: #4a3328;
+  --sidebar-ring: #e0b196;
+  --success: #1f3d2a;
+  --warning: #4a3a18;
+  --error: #5a2620;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-brand-rose: var(--brand-rose);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-deep: var(--brand-deep);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground min-h-[100vh] flex flex-col;
+  }
+}
+
+html {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+a,
+input,
+button {
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
